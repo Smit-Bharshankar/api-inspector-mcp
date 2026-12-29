@@ -9,7 +9,7 @@
     "node": ">=20"
   },
   "bin": {
-    "api-inspector-mcp": "./dist/index.js"
+    "api-inspector-mcp": "dist/index.js"
   },
   "files": [
     "dist/",
