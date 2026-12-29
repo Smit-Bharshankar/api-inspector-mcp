@@ -2,6 +2,7 @@
   "name": "@smitxcode/api-inspector-mcp",
   "version": "0.1.0",
   "description": "A local stdio MCP server for inspecting a configured HTTP API",
+  "license": "MIT",
   "keywords": ["mcp", "model-context-protocol", "typescript", "nodejs", "api-testing", "developer-tools", "ai-agents"],
   "type": "module",
   "engines": {
@@ -12,7 +13,8 @@
   },
   "files": [
     "dist/",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public",

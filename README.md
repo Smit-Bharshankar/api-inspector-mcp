@@ -233,7 +233,7 @@ The API Debugging and Code Review Skills are planned as separate AI Developer To
 
 ## Contribution and license
 
-The product and build plan are the project specifications. Changes should preserve their security requirements and include tests for behavior changes. No license file has been added; licensing remains to be selected by the project owner.
+The product and build plan are the project specifications. Changes should preserve their security requirements and include tests for behavior changes. This project is licensed under the MIT License; see [LICENSE](LICENSE).
 
 ## Official references
 
