@@ -35,7 +35,69 @@ The MCP server is built with the official TypeScript SDK v2. Tool handlers use a
 - npm
 - An MCP-compatible host
 
-## Install and run
+## Consumer installation
+
+The package requires Node.js 20 or newer. Once published, run it without a global install with:
+
+```sh
+npx -y @smitxcode/api-inspector-mcp
+```
+
+Or install the CLI globally:
+
+```sh
+npm install --global @smitxcode/api-inspector-mcp
+api-inspector-mcp
+```
+
+The command starts the MCP server over stdio and reads configuration from the environment supplied by the MCP host. `API_BASE_URL` is required. Use the host examples below to pass it.
+
+## MCP client setup
+
+### Codex CLI and IDE
+
+Codex CLI and the IDE extension share `~/.codex/config.toml`. On Windows, the home directory is normally `%USERPROFILE%\.codex\config.toml`. Add:
+
+```toml
+[mcp_servers.api-inspector]
+command = "npx"
+args = ["-y", "@smitxcode/api-inspector-mcp"]
+
+[mcp_servers.api-inspector.env]
+API_BASE_URL = "http://127.0.0.1:3000"
+API_ALLOWED_METHODS = "GET,HEAD,OPTIONS"
+API_TIMEOUT_MS = "10000"
+```
+
+### Claude Desktop on Windows
+
+In Claude Desktop, open **Settings → Developer → Edit Config**. The config file is usually `%APPDATA%\Claude\claude_desktop_config.json`. Add this entry inside its existing `mcpServers` object:
+
+```json
+{
+  "mcpServers": {
+    "api-inspector": {
+      "command": "npx",
+      "args": ["-y", "@smitxcode/api-inspector-mcp"],
+      "env": {
+        "API_BASE_URL": "http://127.0.0.1:3000",
+        "API_ALLOWED_METHODS": "GET,HEAD,OPTIONS",
+        "API_TIMEOUT_MS": "10000"
+      }
+    }
+  }
+}
+```
+
+### Claude Desktop on macOS and Linux
+
+Open Claude Desktop's **Settings → Developer → Edit Config**. The usual paths are `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS and `~/.config/Claude/claude_desktop_config.json` on Linux. Add the same `mcpServers.api-inspector` entry shown above. Restart Claude Desktop after saving the file.
+
+On Windows, if the host cannot resolve `npx`, set `command` to the full path of `npx.cmd` from the Node.js installation. Keep `API_BEARER_TOKEN` in private host environment settings; add it to the `env` object only when the target API requires it.
+
+## Install and run from source
+
+For contributors working from a source checkout:
 
 ```sh
 npm ci
@@ -53,7 +115,7 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-The development command loads `.env`. MCP hosts normally provide environment variables themselves and should start the compiled server with `node dist/index.js`. `npm test` builds the server before running the tests because the stdio integration test launches the production entry point.
+The development command loads `.env`. MCP hosts normally provide environment variables themselves and can start the compiled server with `node dist/index.js`. `npm test` builds the server before running the tests because the stdio integration test launches the production entry point. To check the distributable file list before release, run `npm pack --dry-run`.
 
 ## Configuration
 
@@ -118,28 +180,6 @@ Accepts the same request description as `send_request` and returns a POSIX shell
 
 Takes no arguments and sends one GET request to `API_HEALTH_PATH`. Any HTTP response means `reachable: true`; `healthy` is true only for a 2xx status.
 
-## MCP host setup
-
-Use an absolute path to the built entry point and provide configuration in the host's environment settings:
-
-```json
-{
-  "mcpServers": {
-    "api-inspector": {
-      "command": "node",
-      "args": ["C:/path/to/api-inspector-mcp/dist/index.js"],
-      "env": {
-        "API_BASE_URL": "http://127.0.0.1:3000",
-        "API_ALLOWED_METHODS": "GET,HEAD,OPTIONS",
-        "API_TIMEOUT_MS": "10000"
-      }
-    }
-  }
-}
-```
-
-Keep `API_BEARER_TOKEN` in the host's private environment configuration. Do not commit credentials.
-
 ## Security and known limitations
 
 - The model cannot select an arbitrary URL. The operator configures one origin, and path resolution checks that origin.
@@ -201,6 +241,8 @@ The product and build plan are the project specifications. Changes should preser
 - [MCP TypeScript SDK v2: package layout](https://ts.sdk.modelcontextprotocol.io/v2/get-started/packages)
 - [MCP TypeScript SDK v2: tools](https://ts.sdk.modelcontextprotocol.io/v2/servers/tools.html)
 - [MCP TypeScript SDK v2: stdio](https://ts.sdk.modelcontextprotocol.io/v2/serving/stdio.html)
+- [Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
+- [Claude Desktop local MCP setup](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers)
 - [Node.js Fetch](https://nodejs.org/api/globals.html#fetch)
 - [Ajv documentation](https://ajv.js.org/)
 - [Zod documentation](https://zod.dev/)

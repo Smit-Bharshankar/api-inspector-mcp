@@ -1,10 +1,22 @@
 {
-  "name": "api-inspector-mcp",
+  "name": "@smitxcode/api-inspector-mcp",
   "version": "0.1.0",
   "description": "A local stdio MCP server for inspecting a configured HTTP API",
+  "keywords": ["mcp", "model-context-protocol", "typescript", "nodejs", "api-testing", "developer-tools", "ai-agents"],
   "type": "module",
   "engines": {
     "node": ">=20"
+  },
+  "bin": {
+    "api-inspector-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
     "dev": "node --env-file=.env --import tsx src/index.ts",
@@ -14,7 +26,8 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run build && vitest run",
     "test:watch": "vitest",
-    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js"
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",
